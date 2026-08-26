@@ -1,0 +1,6 @@
+node_modules/
+dist/
+tsc-test/
+*.tgz
+.DS_Store
+.eslintcache

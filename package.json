@@ -1,0 +1,66 @@
+{
+  "name": "metro-slices",
+  "version": "0.1.0",
+  "description": "Dev-only module fakes for Metro, resolved the way platforms are: foo.ts → foo.offline.ts, switched on by slice name.",
+  "keywords": [
+    "metro",
+    "metro-config",
+    "react-native",
+    "expo",
+    "resolver",
+    "mock",
+    "fake",
+    "stub",
+    "offline",
+    "developer-experience"
+  ],
+  "license": "MIT",
+  "author": "Dmitry Kurkin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sclown/metro-slices.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sclown/metro-slices/issues"
+  },
+  "homepage": "https://github.com/sclown/metro-slices#readme",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "rm -rf tsc-test && tsc -p tsconfig.test.json && node --test tsc-test/test/*.test.js",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.6",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.68.0"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,6 @@
+dist/
+tsc-test/
+package-lock.json
+
+# Hand-wrapped prose and tables; Prettier would realign every one of them.
+*.md
